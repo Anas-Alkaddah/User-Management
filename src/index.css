@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* استيراد خط Cairo */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+/* تنسيقات RTL */
+.rtl {
+  direction: rtl;
+  text-align: left;
+}
+
+/* تنسيقات الجدول */
+table {
+  text-align: right;
+  width: 100%;
+}
+
+th, td {
+  text-align: inherit;
+  padding: 0.5rem 1rem;
+}
+
+/* تعديل اتجاه الأيقونات */
+.rtl .rtl\:space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+/* تعديل اتجاه العناصر المرنة */
+.rtl .flex {
+  flex-direction: row;
+}
+
+.rtl .flex-row {
+  flex-direction: row-reverse;
+}
+
+/* تعديل الهوامش */
+.rtl .mr-4 {
+  margin-left: 1rem;
+  margin-right: 0 !important;
+}
+
+.rtl .ml-4 {
+  margin-right: 1rem;
+  margin-left: 0 !important;
+}
+
+/* متغيرات الألوان */
+:root {
+  --primary-bg: #1E1E1E;
+  --secondary-bg: #2D2D2D;
+  --accent: #4F46E5;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --border-color: #3A3A3A;
+  --hover-bg: #2A2A2A;
+}
+
+/* تنسيقات مخصصة باستخدام Tailwind */
+@layer components {
+  .table-container {
+    @apply absolute w-[1525px] min-h-[764px] top-[182px] left-1/2 -translate-x-1/2 
+              bg-primary border border-border rounded-[4px] shadow-custom overflow-hidden
+              pt-[73px] pr-[75.66px] pb-[72px] pl-[76px];
+  }
+
+  .user-table {
+    @apply w-full text-text-primary text-sm leading-6;
+  }
+
+  .user-table thead th {
+    @apply bg-secondary text-text-secondary p-3 text-right font-medium text-xs
+           uppercase tracking-wider border-b border-border h-12 align-middle;
+  }
+
+  .user-table tbody tr {
+    @apply h-18 transition-colors duration-200 hover:bg-hover;
+    border-bottom: none;
+  }
+
+  .user-table tbody tr:last-child {
+    @apply border-b-0;
+  }
+
+  .user-table td {
+    @apply p-6 align-middle border-r border-border last:border-r-0;
+  }
+
+  .avatar {
+    @apply w-10 h-10 rounded-full bg-accent flex items-center justify-center 
+           text-white font-semibold text-base mr-3;
+  }
+
+  .action-button {
+    @apply bg-transparent border-none text-text-secondary cursor-pointer p-2 
+           rounded transition-all duration-200 hover:bg-white/10 hover:text-text-primary;
+  }
+
+  .dropdown-item {
+    @apply block w-full text-right p-2 text-text-primary bg-transparent border-none 
+           cursor-pointer transition-colors duration-200 hover:bg-hover;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium text-sm cursor-pointer transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply text-white px-4 py-2 rounded-md transition-colors;
+    background: linear-gradient(250.44deg, rgba(251, 107, 3, 0.8) 0.76%, rgba(255, 139, 55, 0.8) 121.19%);
+  }
+
+  .btn-outline {
+    @apply bg-transparent border border-border text-text-primary hover:bg-white/5;
+  }
+
+  .text-muted {
+    @apply text-text-secondary text-xs mt-1;
+  }
+}
+
+/* تنسيق الصفحة الأساسي */
+body {
+  font-family: 'Cairo', sans-serif !important;
+  direction: rtl !important;
+  min-height: 100vh !important;
+  background: rgba(30, 30, 30, 0.8) !important;
+  backdrop-filter: blur(43px);
+  color: var(--text-primary) !important;
+  line-height: 1.6 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  position: relative !important;
+  overflow-x: hidden !important;
+}
